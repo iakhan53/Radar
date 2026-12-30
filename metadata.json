@@ -1,0 +1,6 @@
+{
+  "name": "InnovateRadar AI",
+  "description": "Multi-industry innovation intelligence dashboard, RSS discovery pipeline, responsive newsletter generator, and complete Python CrewAI + Ollama + Streamlit project package.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,13 @@
+# InnovateRadar AI - Free & Open-Source Dependencies (Python 3.12)
+crewai>=0.86.0
+langchain-ollama>=0.2.0
+streamlit>=1.40.0
+feedparser>=6.0.11
+requests>=2.32.3
+beautifulsoup4>=4.12.3
+lxml>=5.3.0
+Jinja2>=3.1.4
+APScheduler>=3.10.4
+python-dotenv>=1.0.1
+pandas>=2.2.3
+pydantic>=2.9.0

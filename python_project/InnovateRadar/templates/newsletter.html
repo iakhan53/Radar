@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f6f9;font-family:Arial,Helvetica,sans-serif;color:#1e293b;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f4f6f9;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;width:100%;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:6px;overflow:hidden;">
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#0f2940;padding:28px 32px;color:#ffffff;">
+              <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#93b4d0;margin-bottom:6px;">
+                Multi-Industry Innovation Digest · {{ issue_date }}
+              </div>
+              <h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:700;color:#ffffff;">
+                InnovateRadar AI
+              </h1>
+              <p style="margin:8px 0 0;font-size:14px;color:#cbd5e1;">
+                {{ scope_label }}
+              </p>
+            </td>
+          </tr>
+
+          <!-- Executive Summary -->
+          <tr>
+            <td style="padding:24px 32px 16px;border-bottom:1px solid #e2e8f0;">
+              <h2 style="margin:0 0 8px;font-size:15px;font-weight:700;color:#0f172a;">Executive Summary</h2>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#334155;">
+                {{ executive_summary }}
+              </p>
+            </td>
+          </tr>
+
+          <!-- Industry Grouped Innovations -->
+          <tr>
+            <td style="padding:8px 32px 16px;">
+              {% for industry_name, items in grouped_innovations.items() %}
+              <h3 style="margin:24px 0 12px;font-size:14px;font-weight:700;color:#0f2940;border-bottom:1px solid #cbd5e1;padding-bottom:6px;">
+                {{ industry_name }}
+              </h3>
+              {% for item in items %}
+              <div style="margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #f1f5f9;">
+                <div style="font-size:12px;color:#64748b;margin-bottom:4px;">
+                  Score {{ "%.1f"|format(item.innovation_score) }}/10 · {{ item.maturity_stage|capitalize }} · {{ item.source_name }} · {{ (item.published_at or '')[:10] }}
+                </div>
+                <h4 style="margin:0 0 6px;font-size:16px;line-height:1.35;color:#0f172a;">
+                  {{ item.title }}
+                </h4>
+                <p style="margin:0 0 8px;font-size:13.5px;line-height:1.58;color:#334155;">
+                  {{ item.summary }}
+                </p>
+                {% if item.industry_impact %}
+                <p style="margin:0 0 6px;font-size:12.5px;line-height:1.5;color:#475569;">
+                  <strong>Impact:</strong> {{ item.industry_impact }}
+                </p>
+                {% endif %}
+                {% if item.applications %}
+                <p style="margin:0 0 10px;font-size:12.5px;line-height:1.5;color:#475569;">
+                  <strong>Applications:</strong> {{ item.applications }}
+                </p>
+                {% endif %}
+                <a href="{{ item.source_url }}" style="display:inline-block;font-size:12.5px;font-weight:600;color:#0f3d5e;text-decoration:underline;">
+                  Read Original Article &rarr;
+                </a>
+              </div>
+              {% endfor %}
+              {% endfor %}
+            </td>
+          </tr>
+
+          <!-- Closing Trends -->
+          <tr>
+            <td style="padding:18px 32px;background-color:#f8fafc;border-top:1px solid #e2e8f0;">
+              <h2 style="margin:0 0 6px;font-size:14px;font-weight:700;color:#0f172a;">Emerging Cross-Industry Trends</h2>
+              <p style="margin:0;font-size:13px;line-height:1.55;color:#475569;">
+                {{ closing_trends }}
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:20px 32px;font-size:11.5px;line-height:1.5;color:#64748b;text-align:center;">
+              You received this digest because you confirmed your subscription to InnovateRadar AI.<br />
+              <a href="{{ unsubscribe_url }}" style="color:#0f3d5e;text-decoration:underline;">Unsubscribe</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
